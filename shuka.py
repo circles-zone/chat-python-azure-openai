@@ -46,11 +46,10 @@ with st.sidebar:
         openai.api_type = "azure"
         openai.api_base = st.text_input('azure endpoint') 
         openai.api_version = "2022-12-01"
-        openai.api_key = st.text_input('here you need the key for azure openai api',type='password')
+        openai.api_key = st.text_input('here you need the key for azure openai api')
     elif provider == 'openai':
-        openai.api_key = st.text_input('here you need the key for openai api')
-        model = st.text_input('here you need the key for openai api')
-        openai.api_key = st.text_input('here you need the key for openai api')
+        openai.api_key = st.text_input('here you need the key for openai api', type='password')
+        model = st.text_input('here you need the model name for openai api')
     else:
         st.warning('select provider')
     starter = st.checkbox('load configuration')
